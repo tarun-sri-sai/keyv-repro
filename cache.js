@@ -53,6 +53,11 @@ const cached = (fn, { ttl } = {}) => {
   };
 };
 
+const disconnectCache = async () => {
+  await getCache().disconnect();
+};
+
 module.exports = {
   cached,
+  disconnectCache,
 };
