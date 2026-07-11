@@ -3,6 +3,11 @@ const KeyvRedis = require("@keyv/redis").default;
 const { Duration } = require("luxon");
 const stringify = require("fast-json-stable-stringify");
 const crypto = require("crypto");
+const { promisify } = require("util");
+const zlib = require("zlib");
+
+const gzip = promisify(zlib.gzip);
+const gunzip = promisify(zlib.gunzip);
 
 let cache;
 
@@ -36,13 +41,13 @@ const cached = (fn, { ttl } = {}) => {
     const cachedValue = await cache.get(key);
     if (cachedValue !== undefined) {
       console.log("HIT: returning cached value");
-      return JSON.parse(cachedValue);
+      return JSON.parse((await gunzip(cachedValue)).toString("utf8"));
     }
 
     const result = await fn(...args);
 
     console.log("MISS: executed function, caching result");
-    await cache.set(key, JSON.stringify(result), ttl);
+    await cache.set(key, await gzip(JSON.stringify(result)), ttl);
 
     return result;
   };
