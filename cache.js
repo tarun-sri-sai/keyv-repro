@@ -36,13 +36,13 @@ const cached = (fn, { ttl } = {}) => {
     const cachedValue = await cache.get(key);
     if (cachedValue !== undefined) {
       console.log("HIT: returning cached value");
-      return cachedValue;
+      return JSON.parse(cachedValue);
     }
 
     const result = await fn(...args);
 
     console.log("MISS: executed function, caching result");
-    await cache.set(key, result, ttl);
+    await cache.set(key, JSON.stringify(result), ttl);
 
     return result;
   };
