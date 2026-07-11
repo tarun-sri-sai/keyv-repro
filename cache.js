@@ -14,6 +14,8 @@ const getCache = () => {
   cache = new Keyv({
     store: new KeyvRedis(process.env.REDIS_URL),
     ttl: Duration.fromObject({ hours: 1 }).as("milliseconds"),
+    serialize: JSON.stringify,
+    deserialize: JSON.parse,
   });
 
   cache.on("error", (err) =>
