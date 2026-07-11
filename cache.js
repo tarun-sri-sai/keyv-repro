@@ -1,5 +1,6 @@
 const Keyv = require("keyv").default;
 const KeyvRedis = require("@keyv/redis").default;
+const KeyvGzip = require("@keyv/compress-gzip").default;
 const { Duration } = require("luxon");
 const stringify = require("fast-json-stable-stringify");
 const crypto = require("crypto");
@@ -13,6 +14,7 @@ const getCache = () => {
 
   cache = new Keyv({
     store: new KeyvRedis(process.env.REDIS_URL),
+    compression: new KeyvGzip(),
     ttl: Duration.fromObject({ hours: 1 }).as("milliseconds"),
   });
 
