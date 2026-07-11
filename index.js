@@ -1,4 +1,4 @@
-const { cached } = require("./cache");
+const { cached, disconnectCache } = require("./cache");
 
 const getBigJson = (json) => json;
 
@@ -11,11 +11,20 @@ const json = [
     isActive: true,
     example: {
       id: 1,
-      value: []
+      value: [],
     },
   },
 ];
 
-console.log(new Date());
-console.log("caching JSON");
-getBigJsonCached(json).then((_) => console.log("caching finished"));
+const main = async () => {
+  console.log(new Date());
+
+  console.log("caching JSON");
+  await getBigJsonCached(json);
+  console.log("caching finished");
+
+  await disconnectCache();
+  console.log("disconnected from cache");
+};
+
+main();
